@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Acto de Graduación 2026 | Generación Bodas de Oro - INCOS Nº3</title>
+
+	<!-- Google Fonts: Inter (UI), Playfair Display (Editorial Ceremonial), Great Vibes (Caligrafía de Invitación) -->
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+	<!-- Font Awesome 6 CDN para iconografía ceremonial y de interfaz -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+	<!-- Tailwind CSS CDN -->
+	<script src="https://cdn.tailwindcss.com"></script>
+
+	<!-- Configuración personalizada de Tailwind extraída de los colores de la invitación adjunta -->
+	<script>
+		tailwind.config = {
+			theme: {
+				extend: {
+					fontFamily: {
+						sans: ['Inter', 'sans-serif'],
+						serif: ['"Playfair Display"', 'Georgia', 'serif'],
+						script: ['"Great Vibes"', 'cursive'],
+					},
+					colors: {
+						emeraldInst: {
+							50: '#f2faf5',
+							100: '#dff2e6',
+							200: '#bfe4cd',
+							300: '#8fd0a9',
+							400: '#54b47d',
+							500: '#1f8f4e',
+							600: '#0d7039',
+							700: '#08592d',
+							800: '#054422',
+							900: '#033018',
+							950: '#021e0f',
+						},
+						gold: {
+							50: '#fdfae9',
+							100: '#fbf1c6',
+							200: '#f7e08a',
+							300: '#f1c94c',
+							400: '#d4af37',
+							500: '#b88b1e',
+							600: '#946915',
+							700: '#724d13',
+							800: '#5d3e15',
+						},
+						ceremonyBlue: {
+							600: '#1360a3',
+							700: '#0e4c84',
+						}
+					},
+					boxShadow: {
+						gold: '0 10px 30px -8px rgba(212, 175, 55, 0.35)',
+						emeraldSoft: '0 15px 40px -12px rgba(5, 68, 34, 0.16)',
+					}
+				}
+			}
+		};
+	</script>
+
+	<style>
+		/* Estilos de realce dorado metálico y patrones geométricos inspirados en la invitación oficial */
+		body {
+			font-family: 'Inter', sans-serif;
+			background-color: #f5faf7;
+			color: #132a1e;
+		}
+
+		/* Texto dorado metálico con efecto Bodas de Oro */
+		.text-gold-metallic {
+			background: linear-gradient(135deg, #a67c00 0%, #f5d76e 28%, #d4af37 52%, #fff3b8 75%, #b38418 100%);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
+		}
+
+		/* Texto dorado sobre fondos claros */
+		.text-gold-dark {
+			background: linear-gradient(135deg, #8b6508 0%, #c99b1e 45%, #a1740c 100%);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+		}
+
+		/* Borde y acento metálico dorado */
+		.bg-gold-shimmer {
+			background: linear-gradient(135deg, #b8860b 0%, #f3d267 45%, #d4af37 70%, #9e7312 100%);
+		}
+
+		/* Fondo hero geométrico inspirado en las diagonales verde esmeralda y dorado de las imágenes */
+		.hero-ceremony-bg {
+			background:
+				radial-gradient(circle at 50% 25%, rgba(25, 135, 72, 0.42) 0%, rgba(3, 48, 24, 0.94) 68%, #021e0f 100%);
+		}
+
+		.diagonal-accent-left {
+			clip-path: polygon(0 0, 100% 0, 38% 100%, 0% 100%);
+		}
+
+		.diagonal-accent-right {
+			clip-path: polygon(62% 0, 100% 0, 100% 100%, 0% 100%);
+		}
+
+		/* Animación suave de entrada */
+		@keyframes fadeUp {
+			from {
+				opacity: 0;
+				transform: translateY(18px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.animate-fade-up {
+			animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+		}
+
+		/* Animación flotante sutil para el escudo */
+		@keyframes gentleFloat {
+			0%, 100% { transform: translateY(0px); }
+			50% { transform: translateY(-6px); }
+		}
+
+		.animate-float {
+			animation: gentleFloat 4.5s ease-in-out infinite;
+		}
+
+		/* Scrollbar sutil */
+		::-webkit-scrollbar {
+			width: 9px;
+			height: 9px;
+		}
+		::-webkit-scrollbar-track {
+			background: #e9f3ed;
+		}
+		::-webkit-scrollbar-thumb {
+			background: #0d7039;
+			border-radius: 9999px;
+		}
+		::-webkit-scrollbar-thumb:hover {
+			background: #b88b1e;
+		}
+	</style>
+</head>
+
+<body class="antialiased overflow-x-hidden selection:bg-gold-300 selection:text-emeraldInst-950">
+
+	<!-- Lienzo responsivo para confeti dorado celebratorio -->
+	<canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+	<!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+	<header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-emeraldInst-950/80 backdrop-blur-md border-b border-gold-400/20">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+			<div class="flex items-center justify-between h-16 sm:h-20">
+				<!-- Identidad Institucional -->
+				<a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+					<div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-emeraldInst-900 border border-gold-300/60 flex items-center justify-center shadow-gold overflow-hidden p-1 transition-transform group-hover:scale-105">
+						<!-- Reemplaza ./src/logo.png con tu logo oficial del instituto -->
+						<img
+							src="./src/logo.png"
+							alt="Logo Instituto"
+							class="w-full h-full object-contain"
+							onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+						/>
+						<i class="fa-solid fa-graduation-cap text-gold-300 text-lg hidden"></i>
+					</div>
+					<div class="leading-tight">
+						<span class="block text-xs sm:text-sm font-bold tracking-wider text-white uppercase">INCOS Nº3</span>
+						<span class="block text-[10px] sm:text-xs font-medium text-gold-300 tracking-widest uppercase">Bodas de Oro · 50 Años</span>
+					</div>
+				</a>
+
+				<!-- Enlaces Escritorio -->
+				<nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+					<a href="#invitacion" class="px-3 py-2 rounded-xl text-sm font-medium text-emeraldInst-100 hover:text-gold-200 hover:bg-white/10 transition">Invitación</a>
+					<a href="#programa" class="px-3 py-2 rounded-xl text-sm font-medium text-emeraldInst-100 hover:text-gold-200 hover:bg-white/10 transition">Programa</a>
+					<a href="#plantel" class="px-3 py-2 rounded-xl text-sm font-medium text-emeraldInst-100 hover:text-gold-200 hover:bg-white/10 transition">Autoridades y Docentes</a>
+					<a href="#titulados" class="px-3 py-2 rounded-xl text-sm font-medium text-emeraldInst-100 hover:text-gold-200 hover:bg-white/10 transition">Titulados</a>
+					<a href="#agradecimientos" class="px-3 py-2 rounded-xl text-sm font-medium text-emeraldInst-100 hover:text-gold-200 hover:bg-white/10 transition">Agradecimientos</a>
+					<a href="#muro" class="px-3 py-2 rounded-xl text-sm font-medium text-emeraldInst-100 hover:text-gold-200 hover:bg-white/10 transition">Felicitaciones</a>
+				</nav>
+
+				<!-- Botones de Acción y Menú Móvil -->
+				<div class="flex items-center gap-2">
+					<button
+						id="btnCelebrateNav"
+						type="button"
+						class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold-shimmer text-emeraldInst-950 font-bold text-xs uppercase tracking-wider shadow-gold hover:brightness-110 active:scale-95 transition"
+					>
+						<i class="fa-solid fa-sparkles"></i>
+						<span>Celebrar</span>
+					</button>
+
+					<button
+						id="mobileMenuBtn"
+						type="button"
+						aria-label="Abrir menú"
+						class="lg:hidden p-3 rounded-xl text-gold-200 hover:bg-white/10 focus:outline-none transition"
+					>
+						<i class="fa-solid fa-bars text-xl"></i>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Menú Desplegable Móvil -->
+		<div id="mobileMenu" class="hidden lg:hidden bg-emeraldInst-950/95 border-t border-gold-400/20 px-4 pt-2 pb-5 space-y-1">
+			<a href="#invitacion" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-emeraldInst-100 hover:bg-white/10 hover:text-gold-200">Invitación Solemne</a>
+			<a href="#programa" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-emeraldInst-100 hover:bg-white/10 hover:text-gold-200">Programa Oficial</a>
+			<a href="#plantel" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-emeraldInst-100 hover:bg-white/10 hover:text-gold-200">Plantel Administrativo y Docente</a>
+			<a href="#titulados" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-emeraldInst-100 hover:bg-white/10 hover:text-gold-200">Flamantes Titulados (70)</a>
+			<a href="#agradecimientos" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-emeraldInst-100 hover:bg-white/10 hover:text-gold-200">Agradecimientos</a>
+			<a href="#muro" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-emeraldInst-100 hover:bg-white/10 hover:text-gold-200">Muro de Felicitaciones</a>
+			<div class="pt-2">
+				<button
+					type="button"
+					onclick="triggerCelebration()"
+					class="w-full py-3 rounded-xl bg-gold-shimmer text-emeraldInst-950 font-bold text-sm uppercase tracking-wider shadow-gold"
+				>
+					<i class="fa-solid fa-graduation-cap mr-2"></i> Lanzar Confeti Dorado
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<!-- ==================== PORTADA / HERO BODAS DE ORO ==================== -->
+	<section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden hero-ceremony-bg">
+		<!-- Paneles geométricos inspirados en el arte de la tarjeta adjunta -->
+		<div class="absolute inset-0 pointer-events-none overflow-hidden">
+			<div class="hidden md:block absolute -left-24 top-0 w-1/3 h-full bg-gradient-to-br from-emeraldInst-700/40 to-emeraldInst-950/90 diagonal-accent-left border-r-4 border-gold-300/60"></div>
+			<div class="hidden md:block absolute -right-24 top-0 w-1/3 h-full bg-gradient-to-bl from-emeraldInst-700/40 to-emeraldInst-950/90 diagonal-accent-right border-l-4 border-gold-300/60"></div>
+			<!-- Halo central dorado-esmeralda -->
+			<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] rounded-full bg-gold-400/10 blur-3xl"></div>
+		</div>
+
+		<div class="relative z-10 max-w-5xl mx-auto text-center">
+			<!-- Cinta superior institucional -->
+			<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-gold-300/40 backdrop-blur-md mb-6">
+				<i class="fa-solid fa-star text-gold-300 text-xs"></i>
+				<span class="text-xs sm:text-sm font-semibold tracking-[0.18em] text-gold-100 uppercase">
+					Instituto Técnico Nacional de Comercio “INCOS Nº3”
+				</span>
+				<i class="fa-solid fa-star text-gold-300 text-xs"></i>
+			</div>
+
+			<!-- Escudo Institucional (Carga ./src/logo.png y muestra emblema SVG conmemorativo como respaldo) -->
+			<div class="mx-auto w-36 h-36 sm:w-44 sm:h-44 mb-6 relative flex items-center justify-center animate-float">
+				<div class="absolute inset-0 rounded-full bg-gold-400/20 blur-xl"></div>
+				<div class="relative w-full h-full rounded-full bg-gradient-to-b from-white/95 to-emeraldInst-50/95 p-3 shadow-2xl border-2 border-gold-300/80 flex items-center justify-center">
+					<img
+						src="./src/logo.png"
+						alt="Escudo INCOS Nº3 Quillacollo"
+						class="w-full h-full object-contain"
+						onerror="this.style.display='none'; document.getElementById('fallbackCrest').classList.remove('hidden');"
+					/>
+					<!-- Escudo SVG personalizado inspirado en la imagen oficial -->
+					<img src="./src/logo.svg" alt="">
+				</div>
+			</div>
+
+			<!-- Emblema 50 años -->
+			<p class="text-gold-200 font-semibold tracking-[0.28em] text-xs sm:text-sm uppercase mb-2">
+				50 Años de Historia · 1975 – 2026
+			</p>
+
+			<!-- Título Principal Dorado -->
+			<h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight uppercase text-gold-metallic leading-[1.08] mb-3">
+				Generación Bodas de Oro
+			</h1>
+
+			<p class="font-script text-3xl sm:text-5xl text-white/95 mb-4">
+				Acto de Graduación y Entrega de Títulos
+			</p>
+
+			<div class="inline-flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold tracking-widest uppercase text-emeraldInst-100 mb-8">
+				<span class="px-3.5 py-1.5 rounded-full bg-emeraldInst-900/80 border border-gold-300/35">Egresados 2025</span>
+				<span class="text-gold-300"><i class="fa-solid fa-diamond text-[8px]"></i></span>
+				<span class="px-3.5 py-1.5 rounded-full bg-emeraldInst-900/80 border border-gold-300/35">Graduación 2026</span>
+				<span class="text-gold-300"><i class="fa-solid fa-diamond text-[8px]"></i></span>
+				<span class="px-3.5 py-1.5 rounded-full bg-emeraldInst-900/80 border border-gold-300/35">Quillacollo, Bolivia</span>
+			</div>
+
+			<!-- Cuenta Regresiva Dinámica hacia el Sábado 28 de Noviembre de 2026 - 15:00 -->
+			<div class="max-w-xl mx-auto mb-9">
+				<p id="countdownLabel" class="text-xs uppercase tracking-[0.22em] text-gold-200/90 mb-3 font-medium">
+					Cuenta regresiva para el solemne acto · 28 Nov 2026 · 15:00 hrs
+				</p>
+				<div id="countdownGrid" class="grid grid-cols-4 gap-2 sm:gap-4">
+					<div class="rounded-2xl bg-emeraldInst-900/75 border border-gold-300/35 backdrop-blur-md py-3 px-2 shadow-lg">
+						<span id="cdDays" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-200">00</span>
+						<span class="text-[10px] sm:text-xs uppercase tracking-widest text-emeraldInst-200">Días</span>
+					</div>
+					<div class="rounded-2xl bg-emeraldInst-900/75 border border-gold-300/35 backdrop-blur-md py-3 px-2 shadow-lg">
+						<span id="cdHours" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-200">00</span>
+						<span class="text-[10px] sm:text-xs uppercase tracking-widest text-emeraldInst-200">Horas</span>
+					</div>
+					<div class="rounded-2xl bg-emeraldInst-900/75 border border-gold-300/35 backdrop-blur-md py-3 px-2 shadow-lg">
+						<span id="cdMinutes" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-200">00</span>
+						<span class="text-[10px] sm:text-xs uppercase tracking-widest text-emeraldInst-200">Minutos</span>
+					</div>
+					<div class="rounded-2xl bg-emeraldInst-900/75 border border-gold-300/35 backdrop-blur-md py-3 px-2 shadow-lg">
+						<span id="cdSeconds" class="block font-serif text-2xl sm:text-4xl font-bold text-gold-200">00</span>
+						<span class="text-[10px] sm:text-xs uppercase tracking-widest text-emeraldInst-200">Segundos</span>
+					</div>
+				</div>
+			</div>
+
+			<!-- Botones CTA principales -->
+			<div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+				<a
+					href="#invitacion"
+					class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-gold-shimmer text-emeraldInst-950 font-bold text-sm uppercase tracking-wider shadow-gold hover:brightness-110 active:scale-95 transition"
+				>
+					<i class="fa-solid fa-envelope-open-text"></i>
+					<span>Ver Invitación</span>
+				</a>
+				<a
+					href="#titulados"
+					class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-gold-300/50 font-semibold text-sm uppercase tracking-wider backdrop-blur-md active:scale-95 transition"
+				>
+					<i class="fa-solid fa-users"></i>
+					<span>Lista de Titulados</span>
+				</a>
+			</div>
+		</div>
+
+		<!-- Indicador de desplazamiento -->
+		<a href="#invitacion" aria-label="Bajar a invitación" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-gold-300/80 hover:text-gold-200 transition animate-bounce">
+			<i class="fa-solid fa-chevron-down text-xl"></i>
+		</a>
+	</section>
+
+	<!-- ==================== SECCIÓN DE INVITACIÓN SOLEMNE ==================== -->
+	<section id="invitacion" class="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden">
+		<div class="max-w-4xl mx-auto">
+			<!-- Tarjeta de Invitación con marco doble ceremonial verde y dorado -->
+			<div class="relative rounded-3xl bg-white shadow-emeraldSoft border border-gold-300/60 p-2 sm:p-4 overflow-hidden">
+				<!-- Franjas decorativas superior e inferior inspiradas en invitacion 1.jpg -->
+				<div class="absolute top-0 inset-x-0 h-3 bg-gradient-to-r from-emeraldInst-800 via-emeraldInst-500 to-emeraldInst-800"></div>
+				<div class="absolute bottom-0 inset-x-0 h-3 bg-gradient-to-r from-emeraldInst-800 via-gold-400 to-emeraldInst-800"></div>
+
+				<div class="relative rounded-2xl border border-emeraldInst-600/20 bg-gradient-to-b from-emeraldInst-50/60 via-white to-emeraldInst-50/70 px-6 py-10 sm:px-14 sm:py-14 text-center overflow-hidden">
+					<!-- Marca de agua sutil -->
+					<div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.04]">
+						<i class="fa-solid fa-graduation-cap text-[22rem] text-emeraldInst-900"></i>
+					</div>
+
+					<div class="relative z-10">
+						<!-- Encabezado caligráfico -->
+						<h2 class="font-script text-5xl sm:text-6xl text-emeraldInst-800 mb-3">Invitación</h2>
+						<div class="flex items-center justify-center gap-3 mb-7">
+							<span class="h-px w-14 sm:w-20 bg-gradient-to-r from-transparent to-gold-400"></span>
+							<i class="fa-solid fa-award text-gold-500 text-lg"></i>
+							<span class="h-px w-14 sm:w-20 bg-gradient-to-l from-transparent to-gold-400"></span>
+						</div>
+
+						<!-- Texto formal mejorado -->
+						<p class="text-base sm:text-lg text-emeraldInst-900 leading-relaxed max-w-2xl mx-auto font-medium">
+							El <strong class="font-bold text-emeraldInst-800">Instituto Técnico Nacional de Comercio “INCOS Nº3”</strong>,
+							a través de sus carreras de
+							<span class="font-semibold text-emeraldInst-700">Contaduría General</span>,
+							<span class="font-semibold text-emeraldInst-700">Secretariado Ejecutivo</span> y
+							<span class="font-semibold text-emeraldInst-700">Sistemas Informáticos</span>,
+							saluda a Ud. (s) con la mayor consideración y se complace en invitarle(s) al solemne:
+						</p>
+
+						<!-- Bloque central destacado -->
+						<div class="my-8 py-6 px-4 rounded-2xl bg-gradient-to-r from-emeraldInst-50/80 via-gold-50/60 to-emeraldInst-50/80 border border-gold-300/50">
+							<p class="font-script text-5xl sm:text-6xl text-ceremonyBlue-700 leading-tight mb-2">
+								Acto de Graduación
+							</p>
+							<p class="font-serif text-sm sm:text-lg font-extrabold tracking-[0.14em] uppercase text-gold-dark">
+								Y Entrega de Títulos · Generación Bodas de Oro
+							</p>
+							<!-- Ornamento -->
+							<div class="mt-3 flex items-center justify-center gap-2 text-ceremonyBlue-600/70">
+								<span class="h-px w-10 bg-ceremonyBlue-600/40"></span>
+								<i class="fa-solid fa-feather-pointed text-xs"></i>
+								<i class="fa-solid fa-star text-[10px] text-gold-500"></i>
+								<i class="fa-solid fa-feather-pointed text-xs fa-flip-horizontal"></i>
+								<span class="h-px w-10 bg-ceremonyBlue-600/40"></span>
+							</div>
+						</div>
+
+						<!-- Tarjetas de Fecha, Hora y Ubicación -->
+						<div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 text-left">
+							<div class="rounded-2xl bg-white p-4 sm:p-5 border border-emeraldInst-200 shadow-sm flex items-start gap-3.5">
+								<div class="w-11 h-11 rounded-xl bg-emeraldInst-100 text-emeraldInst-700 flex items-center justify-center shrink-0">
+									<i class="fa-regular fa-calendar-check text-xl"></i>
+								</div>
+								<div>
+									<span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Fecha</span>
+									<p class="font-bold text-emeraldInst-900 text-sm sm:text-base">Sábado 28 de Noviembre</p>
+									<p class="text-xs text-slate-500">Gestión 2026</p>
+								</div>
+							</div>
+
+							<div class="rounded-2xl bg-white p-4 sm:p-5 border border-emeraldInst-200 shadow-sm flex items-start gap-3.5">
+								<div class="w-11 h-11 rounded-xl bg-gold-100 text-gold-600 flex items-center justify-center shrink-0">
+									<i class="fa-regular fa-clock text-xl"></i>
+								</div>
+								<div>
+									<span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Hora de Inicio</span>
+									<p class="font-bold text-emeraldInst-900 text-sm sm:text-base">15:00 hrs</p>
+									<p class="text-xs text-slate-500">Se ruega puntualidad</p>
+								</div>
+							</div>
+
+							<div class="rounded-2xl bg-white p-4 sm:p-5 border border-emeraldInst-200 shadow-sm flex items-start gap-3.5">
+								<div class="w-11 h-11 rounded-xl bg-emeraldInst-100 text-emeraldInst-700 flex items-center justify-center shrink-0">
+									<i class="fa-solid fa-location-dot text-xl"></i>
+								</div>
+								<div>
+									<span class="text-[11px] font-bold uppercase tracking-wider text-gold-600">Lugar</span>
+									<p class="font-bold text-emeraldInst-900 text-sm sm:text-base">Salón “Casa Grande J&amp;J”</p>
+									<p class="text-xs text-slate-500">Final Av. J. Rosendi, cerca de la Terminal de Buses de Quillacollo</p>
+								</div>
+							</div>
+						</div>
+
+						<p class="text-sm sm:text-base text-slate-700 italic mb-2">
+							Agradecemos de antemano su gentil asistencia y puntualidad, que darán realce a este memorable acontecimiento.
+						</p>
+						<p class="text-xs sm:text-sm font-bold tracking-[0.2em] uppercase text-emeraldInst-800 mb-8">
+							Quillacollo, Noviembre de 2026
+						</p>
+
+						<!-- Acciones Interactivas de la Invitación -->
+						<div class="flex flex-wrap items-center justify-center gap-3">
+							<button
+								type="button"
+								onclick="downloadCalendarEvent()"
+								class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emeraldInst-700 hover:bg-emeraldInst-800 text-white font-semibold text-sm shadow-md active:scale-95 transition"
+							>
+								<i class="fa-solid fa-calendar-plus text-gold-300"></i>
+								<span>Agendar en Calendario</span>
+							</button>
+
+							<!-- <button
+								type="button"
+								onclick="copyTextToClipboard('Salón de Eventos y Convenciones Casa Grande J&J, Final de la Av. J. Rosendi, cerca de la Terminal de Buses de Quillacollo', 'Dirección copiada al portapapeles')"
+								class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-emeraldInst-50 text-emeraldInst-800 border border-emeraldInst-300 font-semibold text-sm active:scale-95 transition"
+							>
+								<i class="fa-regular fa-copy text-emeraldInst-600"></i>
+								<span>Copiar Dirección</span>
+							</button> -->
+							<button
+									type="button"
+									onclick="window.open('https://maps.app.goo.gl/vbk9b2Ayotte9xZt7', '_blank')"
+									class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-emeraldInst-50 text-emeraldInst-800 border border-emeraldInst-300 font-semibold text-sm active:scale-95 transition">
+									<i class="fa-solid fa-map-location-dot text-emeraldInst-600"></i>
+									<span>Ver mapa</span>
+							</button>
+
+							<button
+								type="button"
+								onclick="copyInvitationShare()"
+								class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold-100 hover:bg-gold-200 text-emeraldInst-950 border border-gold-300 font-semibold text-sm active:scale-95 transition"
+							>
+								<i class="fa-solid fa-share-nodes text-gold-700"></i>
+								<span>Compartir Invitación</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ==================== PROGRAMA OFICIAL DEL ACTO ==================== -->
+	<section id="programa" class="py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-emeraldInst-900 via-emeraldInst-950 to-emeraldInst-900 text-white relative overflow-hidden">
+		<!-- Detalle ambiental -->
+		<div class="absolute top-0 left-0 w-72 h-72 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+		<div class="absolute bottom-0 right-0 w-96 h-96 bg-emeraldInst-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+		<div class="max-w-5xl mx-auto relative z-10">
+			<div class="text-center mb-12">
+				<span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-300/35 text-gold-300 text-xs font-bold uppercase tracking-[0.2em] mb-3">
+					Orden Protocolar
+				</span>
+				<h2 class="font-script text-5xl sm:text-6xl text-gold-200 mb-2">Programa Oficial</h2>
+				<p class="text-emeraldInst-100/80 text-sm sm:text-base max-w-xl mx-auto">
+					Sigue paso a paso cada momento solemne de la ceremonia de graduación Generación Bodas de Oro.
+				</p>
+			</div>
+
+			<!-- Línea de Tiempo Dinámica del Programa -->
+			<div id="programTimeline" class="relative space-y-4">
+				<!-- Renderizado dinámicamente desde JavaScript -->
+			</div>
+		</div>
+	</section>
+
+	<!-- ==================== PLANTEL ADMINISTRATIVO Y DOCENTE ==================== -->
+	<section id="plantel" class="py-16 sm:py-24 px-4 sm:px-6 bg-emeraldInst-50/70">
+		<div class="max-w-7xl mx-auto">
+			<div class="text-center mb-10">
+				<span class="inline-block px-3.5 py-1 rounded-full bg-emeraldInst-100 text-emeraldInst-800 border border-emeraldInst-200 text-xs font-bold uppercase tracking-[0.2em] mb-3">
+					Guías y Autoridades
+				</span>
+				<h2 class="font-serif text-3xl sm:text-5xl font-bold text-emeraldInst-900 mb-3">
+					Plantel Administrativo y Docente
+				</h2>
+				<p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+					Conoce a las autoridades institucionales, jefes de carrera y docentes asesores que acompañaron la formación de la Generación Bodas de Oro.
+				</p>
+			</div>
+
+			<!-- Pestañas de Filtro para Plantel -->
+			<div id="staffCategoryTabs" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-5">
+				<!-- Botones generados dinámicamente -->
+			</div>
+
+			<!-- Sub-filtros por carrera cuando se ven Jefaturas/Asesores -->
+			<div id="staffCareerFilters" class="flex flex-wrap items-center justify-center gap-2 mb-8">
+				<!-- Botones generados dinámicamente -->
+			</div>
+
+			<!-- Grilla del Plantel -->
+			<div id="staffGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+				<!-- Tarjetas generadas dinámicamente -->
+			</div>
+		</div>
+	</section>
+
+	<!-- ==================== GALERÍA DINÁMICA DE ESTUDIANTES TITULADOS ==================== -->
+	<section id="titulados" class="py-16 sm:py-24 px-4 sm:px-6 bg-white relative">
+		<div class="max-w-7xl mx-auto">
+			<div class="text-center mb-10">
+				<span class="inline-block px-3.5 py-1 rounded-full bg-gold-100 text-gold-700 border border-gold-300 text-xs font-bold uppercase tracking-[0.2em] mb-3">
+					Promoción 50 Años
+				</span>
+				<h2 class="font-serif text-3xl sm:text-5xl font-bold text-emeraldInst-900 mb-3">
+					Flamantes Titulados <span class="text-gold-dark">2026</span>
+				</h2>
+				<p class="text-slate-600 text-sm sm:text-base max-w-2xl mx-auto">
+					Explora por carrera, paralelo o nombre a los nuevos profesionales técnicos. Haz clic en cualquier titulado para ver su tarjeta conmemorativa y felicitarlo.
+				</p>
+			</div>
+
+			<!-- Estadísticas Dinámicas por Carrera -->
+			<div id="studentStatsBar" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+				<!-- Renderizado dinámicamente -->
+			</div>
+
+			<!-- Panel de Controles Dinámicos (Carreras, Cursos, Búsqueda y Vista) -->
+			<div class="rounded-3xl bg-emeraldInst-50/80 border border-emeraldInst-200/80 p-4 sm:p-6 mb-8 shadow-sm">
+				<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+					<!-- Filtros de Carrera -->
+					<div id="careerTabs" class="flex flex-wrap gap-2">
+						<!-- Generado por JS -->
+					</div>
+
+					<!-- Buscador + Cambio de Vista -->
+					<div class="flex items-center gap-2 w-full lg:w-auto">
+						<div class="relative flex-1 lg:w-72">
+							<i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-emeraldInst-600 text-sm"></i>
+							<input
+								id="studentSearchInput"
+								type="text"
+								placeholder="Buscar nombre, apellido o código..."
+								class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-emeraldInst-200 text-sm text-emeraldInst-950 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-400 focus:border-gold-400 transition"
+							/>
+							<button
+								id="clearSearchBtn"
+								type="button"
+								aria-label="Limpiar búsqueda"
+								class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-emeraldInst-700 p-1"
+							>
+								<i class="fa-solid fa-xmark"></i>
+							</button>
+						</div>
+
+						<!-- Botones Vista Cuadrícula / Lista -->
+						<div class="inline-flex rounded-xl bg-white border border-emeraldInst-200 p-1 shrink-0">
+							<button
+								id="viewGridBtn"
+								type="button"
+								title="Vista en tarjetas"
+								class="p-2 rounded-lg text-sm transition bg-emeraldInst-700 text-white"
+							>
+								<i class="fa-solid fa-grip"></i>
+							</button>
+							<button
+								id="viewListBtn"
+								type="button"
+								title="Vista en lista"
+								class="p-2 rounded-lg text-sm transition text-emeraldInst-700 hover:bg-emeraldInst-50"
+							>
+								<i class="fa-solid fa-list"></i>
+							</button>
+						</div>
+					</div>
+				</div>
+
+				<!-- Fila inferior: Cursos/Paralelos dinámicos y contador de resultados -->
+				<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-emeraldInst-200/70">
+					<div class="flex flex-wrap items-center gap-2">
+						<span class="text-xs font-bold uppercase tracking-wider text-emeraldInst-800 mr-1">
+							<i class="fa-solid fa-layer-group text-gold-600 mr-1"></i> Curso / Paralelo:
+						</span>
+						<div id="coursePills" class="flex flex-wrap gap-2">
+							<!-- Generado dinámicamente según la carrera seleccionada -->
+						</div>
+					</div>
+
+					<div id="studentsResultCount" class="text-xs sm:text-sm font-semibold text-emeraldInst-800 bg-white px-3.5 py-1.5 rounded-full border border-emeraldInst-200 self-start sm:self-auto">
+						Mostrando 70 titulados
+					</div>
+				</div>
+			</div>
+
+			<!-- Contenedor de Resultados de Estudiantes -->
+			<div id="studentsContainer">
+				<!-- Renderizado dinámicamente en Grid o Lista -->
+			</div>
+		</div>
+	</section>
+
+	<!-- ==================== AGRADECIMIENTOS (Inspirado en la 2da imagen) ==================== -->
+	<section id="agradecimientos" class="py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-emeraldInst-50 via-white to-emeraldInst-50 border-t border-emeraldInst-100">
+		<div class="max-w-6xl mx-auto">
+			<div class="text-center mb-12">
+				<h2 class="font-script text-5xl sm:text-6xl text-emeraldInst-800 mb-2">Agradecimientos</h2>
+				<div class="flex items-center justify-center gap-3 mb-3">
+					<span class="h-px w-12 bg-gold-400"></span>
+					<i class="fa-solid fa-heart text-gold-500 text-sm"></i>
+					<span class="h-px w-12 bg-gold-400"></span>
+				</div>
+				<p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+					Gratitud eterna a quienes hicieron posible alcanzar esta gran meta profesional.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<!-- A Dios -->
+				<article class="rounded-3xl bg-white p-6 sm:p-8 border border-gold-200 shadow-emeraldSoft hover:-translate-y-1 transition duration-300">
+					<div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-600 flex items-center justify-center mb-4">
+						<i class="fa-solid fa-sun text-xl"></i>
+					</div>
+					<h3 class="font-serif text-xl font-bold text-emeraldInst-900 mb-2">A Dios</h3>
+					<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+						Gracias por acompañarnos en cada paso, en los días buenos y en los difíciles. Cuando sentimos que no podíamos más, nos diste la fuerza para seguir y llegar hasta aquí.
+					</p>
+				</article>
+
+				<!-- A nuestros docentes -->
+				<article class="rounded-3xl bg-white p-6 sm:p-8 border border-emeraldInst-200 shadow-emeraldSoft hover:-translate-y-1 transition duration-300">
+					<div class="w-12 h-12 rounded-2xl bg-emeraldInst-100 text-emeraldInst-700 flex items-center justify-center mb-4">
+						<i class="fa-solid fa-chalkboard-user text-xl"></i>
+					</div>
+					<h3 class="font-serif text-xl font-bold text-emeraldInst-900 mb-2">A nuestros docentes</h3>
+					<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+						Por compartirnos sus conocimientos y su experiencia con dedicación y paciencia, guiándonos tanto en la teoría como en la práctica. Gracias por exigirnos y por creer en nosotros.
+					</p>
+				</article>
+
+				<!-- Al Instituto -->
+				<article class="rounded-3xl bg-white p-6 sm:p-8 border border-emeraldInst-200 shadow-emeraldSoft hover:-translate-y-1 transition duration-300">
+					<div class="w-12 h-12 rounded-2xl bg-emeraldInst-100 text-emeraldInst-700 flex items-center justify-center mb-4">
+						<i class="fa-solid fa-landmark text-xl"></i>
+					</div>
+					<h3 class="font-serif text-xl font-bold text-emeraldInst-900 mb-2">Al Instituto Técnico Nacional de Comercio “INCOS Nº3”</h3>
+					<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+						Por abrirnos sus puertas y formarnos en sus aulas en una etapa tan importante de nuestra vida. Ser la <strong class="text-gold-700">Generación Bodas de Oro</strong>, parte de los 50 años de historia del instituto, es un orgullo que llevaremos siempre.
+					</p>
+				</article>
+
+				<!-- A nuestras familias -->
+				<article class="rounded-3xl bg-white p-6 sm:p-8 border border-gold-200 shadow-emeraldSoft hover:-translate-y-1 transition duration-300">
+					<div class="w-12 h-12 rounded-2xl bg-gold-100 text-gold-600 flex items-center justify-center mb-4">
+						<i class="fa-solid fa-people-roof text-xl"></i>
+					</div>
+					<h3 class="font-serif text-xl font-bold text-emeraldInst-900 mb-2">A nuestras familias</h3>
+					<p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+						A quienes están presentes y a quienes ya no, por su apoyo constante, por su amor y por su ejemplo. Gracias a ustedes seguimos avanzando en nuestra vida profesional.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ==================== MURO INTERACTIVO DE FELICITACIONES (FAN PAGE) ==================== -->
+	<section id="muro" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-t border-emeraldInst-100">
+		<div class="max-w-5xl mx-auto">
+			<div class="text-center mb-10">
+				<span class="inline-block px-3.5 py-1 rounded-full bg-gold-100 text-gold-700 border border-gold-300 text-xs font-bold uppercase tracking-[0.2em] mb-3">
+					Libro de Honor Digital
+				</span>
+				<h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldInst-900 mb-2">
+					Muro de Felicitaciones
+				</h2>
+				<p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto">
+					Deja un mensaje de cariño para tu titulado favorito o para toda la Generación Bodas de Oro.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+				<!-- Formulario para dejar dedicatoria -->
+				<form id="wishForm" class="lg:col-span-5 rounded-3xl bg-emeraldInst-50 border border-emeraldInst-200 p-6 shadow-sm space-y-4">
+					<h3 class="font-bold text-emeraldInst-900 flex items-center gap-2">
+						<i class="fa-solid fa-pen-nib text-gold-600"></i>
+						<span>Escribir una felicitación</span>
+					</h3>
+
+					<div>
+						<label for="wishAuthor" class="block text-xs font-bold uppercase tracking-wider text-emeraldInst-800 mb-1">Tu nombre</label>
+						<input
+							id="wishAuthor"
+							type="text"
+							required
+							maxlength="60"
+							placeholder="Ej. Familia Rojas / Amigo(a)"
+							class="w-full px-4 py-2.5 rounded-xl bg-white border border-emeraldInst-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400"
+						/>
+					</div>
+
+					<div>
+						<label for="wishTarget" class="block text-xs font-bold uppercase tracking-wider text-emeraldInst-800 mb-1">Para quién</label>
+						<input
+							id="wishTarget"
+							type="text"
+							maxlength="70"
+							placeholder="Generación Bodas de Oro o nombre del titulado"
+							class="w-full px-4 py-2.5 rounded-xl bg-white border border-emeraldInst-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400"
+						/>
+					</div>
+
+					<div>
+						<label for="wishMessage" class="block text-xs font-bold uppercase tracking-wider text-emeraldInst-800 mb-1">Mensaje</label>
+						<textarea
+							id="wishMessage"
+							rows="3"
+							required
+							maxlength="260"
+							placeholder="¡Muchas felicidades por este gran logro profesional!"
+							class="w-full px-4 py-2.5 rounded-xl bg-white border border-emeraldInst-200 text-sm focus:outline-none focus:ring-2 focus:ring-gold-400 resize-none"
+						></textarea>
+					</div>
+
+					<button
+						type="submit"
+						class="w-full py-3 rounded-xl bg-emeraldInst-700 hover:bg-emeraldInst-800 text-white font-bold text-sm uppercase tracking-wider shadow-md active:scale-95 transition flex items-center justify-center gap-2"
+					>
+						<i class="fa-solid fa-paper-plane text-gold-300"></i>
+						<span>Publicar Felicitación</span>
+					</button>
+				</form>
+
+				<!-- Lista de Dedicatorias -->
+				<div id="wishesList" class="lg:col-span-7 space-y-3.5 max-h-[28rem] overflow-y-auto pr-1">
+					<!-- Renderizado por JS -->
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ==================== FOOTER INSTITUCIONAL ==================== -->
+	<footer class="bg-emeraldInst-950 text-emeraldInst-100 border-t-4 border-gold-400">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+			<div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+				<div>
+					<p class="font-serif text-xl sm:text-2xl font-bold text-gold-metallic uppercase">
+						Generación Bodas de Oro
+					</p>
+					<p class="text-sm text-emeraldInst-200 mt-1">
+						Instituto Técnico Nacional de Comercio “INCOS Nº3” · 50 Años de Historia (1975 – 2026)
+					</p>
+					<p class="text-xs text-emeraldInst-300/80 mt-1">
+						Contaduría General · Secretariado Ejecutivo · Sistemas Informáticos
+					</p>
+				</div>
+
+				<div class="flex flex-col items-center md:items-end gap-2">
+					<button
+						type="button"
+						onclick="triggerCelebration()"
+						class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-gold-300/40 text-gold-200 text-xs font-bold uppercase tracking-wider transition"
+					>
+						<i class="fa-solid fa-graduation-cap"></i>
+						<span>¡Lanzamiento de Birretes!</span>
+					</button>
+					<p class="text-xs text-emeraldInst-300/70">
+						Quillacollo, Cochabamba · Noviembre 2026
+					</p>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<!-- ==================== MODAL DE PERFIL DEL TITULADO ==================== -->
+	<div id="studentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldInst-950/75 backdrop-blur-sm">
+		<div class="relative w-full max-w-md rounded-3xl bg-white shadow-2xl border-2 border-gold-300 overflow-hidden animate-fade-up">
+			<!-- Cabecera del Modal -->
+			<div class="relative h-28 bg-gradient-to-r from-emeraldInst-900 via-emeraldInst-700 to-emeraldInst-900 px-6 flex items-start justify-end pt-4">
+				<button
+					id="closeStudentModal"
+					type="button"
+					aria-label="Cerrar ventana"
+					class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition"
+				>
+					<i class="fa-solid fa-xmark"></i>
+				</button>
+				<div class="absolute bottom-2 left-5 text-[10px] font-bold uppercase tracking-[0.22em] text-gold-200">
+					Generación Bodas de Oro · 50 Años
+				</div>
+			</div>
+
+			<!-- Cuerpo del Modal -->
+			<div class="px-6 pb-7 -mt-14 text-center relative">
+				<div class="mx-auto w-28 h-28 rounded-full border-4 border-white shadow-xl overflow-hidden bg-emeraldInst-100 mb-3">
+					<img id="modalStudentImg" src="" alt="Foto del titulado" class="w-full h-full object-cover" />
+				</div>
+
+				<span id="modalStudentCode" class="inline-block px-3 py-0.5 rounded-full bg-gold-100 text-gold-700 text-xs font-bold tracking-wider mb-2"></span>
+				<h3 id="modalStudentName" class="font-serif text-2xl font-bold text-emeraldInst-950 leading-tight"></h3>
+				<p id="modalStudentCareer" class="text-sm font-semibold text-emeraldInst-700 mt-1"></p>
+				<p id="modalStudentCourse" class="text-xs font-medium text-slate-500 uppercase tracking-widest mt-0.5 mb-5"></p>
+
+				<div class="rounded-2xl bg-emeraldInst-50 border border-emeraldInst-100 p-4 mb-5">
+					<p class="text-xs sm:text-sm text-emeraldInst-900 italic">
+						“Felicidades por culminar con éxito tu formación profesional en los 50 años de historia institucional.”
+					</p>
+				</div>
+
+				<div class="flex flex-col sm:flex-row gap-2.5">
+					<button
+						id="modalApplaudBtn"
+						type="button"
+						class="flex-1 py-3 px-4 rounded-xl bg-gold-shimmer text-emeraldInst-950 font-bold text-sm shadow-gold hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2"
+					>
+						<i class="fa-solid fa-hands-clapping"></i>
+						<span>Aplaudir (<span id="modalApplauseCount">0</span>)</span>
+					</button>
+					<button
+						id="modalWriteWishBtn"
+						type="button"
+						class="flex-1 py-3 px-4 rounded-xl bg-emeraldInst-700 hover:bg-emeraldInst-800 text-white font-semibold text-sm active:scale-95 transition flex items-center justify-center gap-2"
+					>
+						<i class="fa-solid fa-message text-gold-300"></i>
+						<span>Dedicar Mensaje</span>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- ==================== NOTIFICACIÓN TOAST PERSONALIZADA (SIN alert()) ==================== -->
+	<div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+	<!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+	<script>
+		/* =========================================================================
+			 1. CONFIGURACIÓN Y DATOS EDITABLES
+			 Puedes actualizar fácilmente nombres, cargos, rutas de fotos o textos aquí.
+			 ========================================================================= */
+
+		// Fecha y hora del evento (Sábado 28 de Noviembre de 2026 a las 15:00 hora Bolivia -04:00)
+		const EVENT_DATE_ISO = '2026-11-28T15:00:00-04:00';
+
+		// Programa oficial del acto (11 puntos ordenados secuencialmente)
+		const PROGRAM_ITEMS = [
+			{
+				num: '01',
+				title: 'Palabras de bienvenida al público y saludo a autoridades',
+				category: 'Protocolo',
+				icon: 'fa-microphone-lines',
+				note: 'Apertura solemne del Acto de Graduación Generación Bodas de Oro.'
+			},
+			{
+				num: '02',
+				title: 'Ingreso del estandarte institucional',
+				category: 'Honores',
+				icon: 'fa-flag',
+				note: 'Homenaje al emblema de los 50 años de historia del instituto.'
+			},
+			{
+				num: '03',
+				title: 'Ingreso de los flamantes titulados',
+				category: 'Protagonistas',
+				icon: 'fa-graduation-cap',
+				note: 'Desfile de ingreso de Contaduría General, Secretariado Ejecutivo y Sistemas Informáticos.'
+			},
+			{
+				num: '04',
+				title: 'Himno Nacional',
+				category: 'Cívico',
+				icon: 'fa-music',
+				note: 'Entonación solemne por toda la comunidad educativa y asistentes.'
+			},
+			{
+				num: '05',
+				title: 'Palabras de circunstancia a cargo de los jefes de carrera',
+				category: 'Discurso',
+				icon: 'fa-book-open-reader',
+				note: 'Mensaje de reconocimiento por las tres carreras técnicas.'
+			},
+			{
+				num: '06',
+				title: 'Entrega del mosaico recordatorio',
+				category: 'Reconocimiento',
+				icon: 'fa-award',
+				note: 'Testimonio visual permanente de la Generación Bodas de Oro.'
+			},
+			{
+				num: '07',
+				title: 'Palabras de agradecimiento y despedida',
+				category: 'Emotivo',
+				icon: 'fa-heart',
+				note: 'Mensaje en representación de los nuevos profesionales.'
+			},
+			{
+				num: '08',
+				title: 'Palabras de circunstancia del Director Académico',
+				category: 'Autoridad',
+				icon: 'fa-scroll',
+				note: 'Reflexión sobre la excelencia y compromiso académico.'
+			},
+			{
+				num: '09',
+				title: 'Palabras del Rector y juramento de los titulados',
+				category: 'Solemnidad',
+				icon: 'fa-scale-balanced',
+				note: 'Toma de juramento profesional y mensaje central por los 50 años.'
+			},
+			{
+				num: '10',
+				title: 'Brindis de honor',
+				category: 'Celebración',
+				icon: 'fa-champagne-glasses',
+				note: 'Brindis conmemorativo por el futuro de los graduados.'
+			},
+			{
+				num: '11',
+				title: 'Clausura del acto de graduación y lanzamiento de birretes',
+				category: 'Clausura',
+				icon: 'fa-sparkles',
+				note: 'Cierre festivo y fotografía oficial de la Generación Bodas de Oro.'
+			}
+		];
+
+		// Lista del plantel administrativo y docente (15 integrantes provistos)
+		// Reemplaza "Nombre y Apellido" por los nombres oficiales cuando lo desees.
+		const STAFF_LIST = [
+			{ id: 1, name: 'Mgr. Alex Yasmani Mallcu Lupe', role: 'Rector', group: 'Administrativo', career: 'Institucional', course: 'Dirección General', photo: './src/doc/rector.png' },
+			{ id: 2, name: 'M.Sc. Richard Raúl Encinas Chacón', role: 'Director Académico', group: 'Administrativo', career: 'Institucional', course: 'Dirección Académica', photo: './src/doc/director.png' },
+			{ id: 3, name: 'M.Sc. Eva Alcira Herbas Zambrana', role: 'Jefa de Carrera de Secretariado Ejecutivo', group: 'Jefatura', career: 'Secretariado Ejecutivo', course: 'Jefatura de Carrera', photo: './src/doc/jefa-se.png' },
+			{ id: 4, name: 'M.Sc. Saúl Gerardo Mogro Colque', role: 'Jefe de Carrera de Sistemas Informáticos', group: 'Jefatura', career: 'Sistemas Informáticos', course: 'Jefatura de Carrera', photo: './src/doc/jefe-si.png' },
+			{ id: 5, name: 'Lic. Jhonny Araoz Santa Cruz', role: 'Jefe de Carrera de Contaduría General', group: 'Jefatura', career: 'Contaduría General', course: 'Jefatura de Carrera', photo: './src/doc/jefe-co.png' },
+			{ id: 6, name: 'Lic. Víctor Becerra Sánchez', role: 'Asesor de 3.º A de Contaduría General', group: 'Docente', career: 'Contaduría General', course: '3º A', photo: './src/doc/asesor-co-a1.png' },
+			{ id: 7, name: 'Lic. ', role: 'Asesor de 3.º A de Contaduría General', group: 'Docente', career: 'Contaduría General', course: '3º A', photo: './src/doc/asesor-co-a2.png' },
+			{ id: 8, name: 'Lic. Ariel Harwin Irusta Pereira', role: 'Asesor de 3.º B de Contaduría General', group: 'Docente', career: 'Contaduría General', course: '3º B', photo: './src/doc/asesor-co-b1.png' },
+			{ id: 9, name: 'Lic. ', role: 'Asesor de 3.º B de Contaduría General', group: 'Docente', career: 'Contaduría General', course: '3º B', photo: './src/doc/asesor-co-b2.png' },
+			{ id: 10, name: 'Lic. José Manuel Cassis Barahona', role: 'Asesor de 3.º C de Contaduría General', group: 'Docente', career: 'Contaduría General', course: '3º C', photo: './src/doc/asesor-co-c1.png' },
+			{ id: 11, name: 'Lic. ', role: 'Asesor de 3.º C de Contaduría General', group: 'Docente', career: 'Contaduría General', course: '3º C', photo: './src/doc/asesor-co-c2.png' },
+			{ id: 12, name: 'Profa. Ruth Loni Olguín Rocabado', role: 'Asesor de 3.º A de Secretariado Ejecutivo', group: 'Docente', career: 'Secretariado Ejecutivo', course: '3º A', photo: './src/doc/asesor-se-a1.png' },
+			{ id: 13, name: 'Mgr. Silvia Delgadillo Antezana', role: 'Asesor de 3.º A de Secretariado Ejecutivo', group: 'Docente', career: 'Secretariado Ejecutivo', course: '3º A', photo: './src/doc/asesor-se-a2.png' },
+			{ id: 14, name: 'Lic. ', role: 'Asesor de 3.º A de Sistemas Informáticos', group: 'Docente', career: 'Sistemas Informáticos', course: '3º A', photo: './src/doc/asesor-si-a1.png' },
+			{ id: 15, name: 'Lic. ', role: 'Asesor de 3.º A de Sistemas Informáticos', group: 'Docente', career: 'Sistemas Informáticos', course: '3º A', photo: './src/doc/asesor-si-a2.png' }
+		];
+
+		// Lista completa de los 70 estudiantes titulados con sus rutas exactas de imagen
+		const STUDENTS = [
+			// Contaduría General - 3º A (14)
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Agreda Alcocer', firstName: 'Kelly', img: './src/est/2026CO001.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Chejo Quiroga', firstName: 'Franco', img: './src/est/2026CO002.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Chiquipa Albarado', firstName: 'Ivan', img: './src/est/2026CO003.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Choque Tomas', firstName: 'Juvenal', img: './src/est/2026CO004.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Condori Mamani', firstName: 'Daniela', img: './src/est/2026CO005.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Hinojosa Huarachi', firstName: 'Monica Alina', img: './src/est/2026CO006.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Huanca Mamani', firstName: 'Norma', img: './src/est/2026CO007.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Lazarte Illanes', firstName: 'Orlando', img: './src/est/2026CO008.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Mamani Alvarez', firstName: 'Samuel', img: './src/est/2026CO009.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Marcony Almanza', firstName: 'Aracely', img: './src/est/2026CO010.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Nina Astroña', firstName: 'Alison Nateska', img: './src/est/2026CO011.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Salas Condori', firstName: 'Leydi', img: './src/est/2026CO012.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Saravia Aleluya', firstName: 'Isabel Kasandra', img: './src/est/2026CO013.png' },
+			{ course: '3º A', career: 'Contaduría General', lastName: 'Sola', firstName: 'Noemi', img: './src/est/2026CO014.png' },
+
+			// Contaduría General - 3º B (17)
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Arcangel Montecinos', firstName: 'Lizeth', img: './src/est/2026CO015.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Fuentes Quispe', firstName: 'David', img: './src/est/2026CO016.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Guarayo Quispe', firstName: 'Gladiz', img: './src/est/2026CO017.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Guzman Arispe', firstName: 'Saul', img: './src/est/2026CO018.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Huarachi Rocha', firstName: 'Jhanneth', img: './src/est/2026CO019.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Jimenez Mamani', firstName: 'Raquel', img: './src/est/2026CO020.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Laura Olivarez', firstName: 'Oscar', img: './src/est/2026CO021.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Limache Muñoz', firstName: 'Dilan Marcelo', img: './src/est/2026CO022.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Mariscal Apaza', firstName: 'Claudia Karen', img: './src/est/2026CO023.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Mejia Chavez', firstName: 'Julieta', img: './src/est/2026CO024.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Micayo Almaraz', firstName: 'Guadalupe', img: './src/est/2026CO025.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Noelia Guzman Arispe', firstName: 'Paola', img: './src/est/2026CO026.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Paraguayo Mamani', firstName: 'Jhosselin', img: './src/est/2026CO027.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Paxi Zarate', firstName: 'Merybel', img: './src/est/2026CO028.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Poma Colque', firstName: 'Jesus', img: './src/est/2026CO029.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Riva Mamani', firstName: 'Moises', img: './src/est/2026CO030.png' },
+			{ course: '3º B', career: 'Contaduría General', lastName: 'Trujillo Mamani', firstName: 'Evelin Alieta', img: './src/est/2026CO031.png' },
+
+			// Contaduría General - 3º C (15)
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Ascui Molina', firstName: 'Libna Helem', img: './src/est/2026CO032.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Bautista Almanza', firstName: 'Rosaura Lenny', img: './src/est/2026CO033.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Benavidez Ramallo', firstName: 'Laura', img: './src/est/2026CO034.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Crespo Cruz', firstName: 'Noemi', img: './src/est/2026CO035.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Cruz Romero', firstName: 'Israel', img: './src/est/2026CO036.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Flores Callapa', firstName: 'Dennis Alvaro', img: './src/est/2026CO037.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Fresco Mamani', firstName: 'Nicol Valeria', img: './src/est/2026CO038.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Fuentes Martinez', firstName: 'Najhely', img: './src/est/2026CO039.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Ignacio Lazarte', firstName: 'Kathrin', img: './src/est/2026CO040.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Iturri Condori', firstName: 'Estephany Rosario', img: './src/est/2026CO041.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Jattaco Vallejos', firstName: 'Nelly', img: './src/est/2026CO042.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Merida Ardaya', firstName: 'Jhimmy Vladimir', img: './src/est/2026CO043.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Peredo Portillo', firstName: 'Brayan Jairo', img: './src/est/2026CO044.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Pinaya Mamani', firstName: 'Erlinda', img: './src/est/2026CO045.png' },
+			{ course: '3º C', career: 'Contaduría General', lastName: 'Ramirez Morales', firstName: 'Mary Jane', img: './src/est/2026CO046.png' },
+
+			// Secretariado Ejecutivo - 3º A (21)
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Alegre Tola', firstName: 'Norka', img: './src/est/2026SE001.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Aroja Maizu', firstName: 'Claudia Yoselin', img: './src/est/2026SE002.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Becerra Montaño', firstName: 'Alejandra Nieves', img: './src/est/2026SE003.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Bohorquez Aguayo', firstName: 'Jhasmin Milagros', img: './src/est/2026SE004.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Bustamante Ascuy', firstName: 'Brithany', img: './src/est/2026SE005.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Bustamante Maldonado', firstName: 'Lizeth', img: './src/est/2026SE006.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Campos Gabriel', firstName: 'Lidia', img: './src/est/2026SE007.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Carlos Villca', firstName: 'Delia', img: './src/est/2026SE008.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Chuquimia Mita', firstName: 'Selma Lizeth', img: './src/est/2026SE009.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Condori Carlos', firstName: 'Gabriela Stefanny', img: './src/est/2026SE010.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Condori Quispe', firstName: 'Maria Elena', img: './src/est/2026SE011.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Flores Blanco', firstName: 'Alison', img: './src/est/2026SE012.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Lobo Marzana', firstName: 'Maria Belen', img: './src/est/2026SE013.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Maldonado Rios', firstName: 'Karen Fabiola', img: './src/est/2026SE014.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Mamani Poma', firstName: 'Nancy', img: './src/est/2026SE015.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Maquera Apaza', firstName: 'Cristina', img: './src/est/2026SE016.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Merida Ignacio', firstName: 'Maribel', img: './src/est/2026SE017.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Ortega Aviles', firstName: 'Lizeth', img: './src/est/2026SE018.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Pari Arce', firstName: 'Maria Alejandra', img: './src/est/2026SE019.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Salas Condori', firstName: 'Elizabeth Ingrid', img: './src/est/2026SE020.png' },
+			{ course: '3º A', career: 'Secretariado Ejecutivo', lastName: 'Vascope', firstName: 'Victoria', img: './src/est/2026SE021.png' },
+
+			// Sistemas Informáticos - 3º A (3)
+			{ course: '3º A', career: 'Sistemas Informáticos', lastName: 'Apaza Mamani', firstName: 'Josue Galef', img: './src/est/2026SI001.png' },
+			{ course: '3º A', career: 'Sistemas Informáticos', lastName: 'Colque Ramos', firstName: 'Nelson', img: './src/est/2026SI002.png' },
+			{ course: '3º A', career: 'Sistemas Informáticos', lastName: 'Echeverria Montaño', firstName: 'Esmeralda', img: './src/est/2026SI003.png' }
+		].map((st) => {
+			// Extrae el código limpio del archivo (ej. 2026CO001)
+			const codeMatch = st.img.match(/([^/]+)\.\w+$/);
+			return { ...st, code: codeMatch ? codeMatch[1] : '2026GRAD' };
+		});
+
+		// Metadatos visuales por carrera
+		const CAREER_META = {
+			'Contaduría General': {
+				icon: 'fa-calculator',
+				short: 'Contaduría',
+				badgeClass: 'bg-emeraldInst-100 text-emeraldInst-800 border-emeraldInst-200',
+				placeholderBg: '054422'
+			},
+			'Secretariado Ejecutivo': {
+				icon: 'fa-briefcase',
+				short: 'Secretariado',
+				badgeClass: 'bg-gold-100 text-gold-800 border-gold-300',
+				placeholderBg: '8b6508'
+			},
+			'Sistemas Informáticos': {
+				icon: 'fa-laptop-code',
+				short: 'Sistemas',
+				badgeClass: 'bg-sky-100 text-ceremonyBlue-700 border-sky-200',
+				placeholderBg: '0e4c84'
+			}
+		};
+
+		/* =========================================================================
+			 2. ESTADO DE LA APLICACIÓN
+			 ========================================================================= */
+		const state = {
+			staffGroup: 'Todos',
+			staffCareer: 'Todas',
+			studentCareer: 'Todas',
+			studentCourse: 'Todos',
+			studentSearch: '',
+			studentView: 'grid', // 'grid' o 'list'
+			activeProgramIndex: 0,
+			selectedStudent: null,
+			applauseMap: {},
+			wishes: []
+		};
+
+		const STORAGE_KEYS = {
+			applause: 'incos_bodas_oro_applause_v1',
+			wishes: 'incos_bodas_oro_wishes_v1'
+		};
+
+		// Mensajes iniciales de bienvenida en el Muro de Felicitaciones
+		const DEFAULT_WISHES = [
+			{
+				id: 'w1',
+				author: 'Comunidad INCOS Nº3',
+				target: 'Generación Bodas de Oro',
+				message: '¡Orgullo inmenso celebrar los 50 años de historia junto a esta promoción brillante! Éxitos en cada paso profesional.',
+				date: 'Noviembre 2026'
+			},
+			{
+				id: 'w2',
+				author: 'Familias y Padres de Familia',
+				target: 'Flamantes Titulados 2026',
+				message: 'Todo su esfuerzo, desvelos y dedicación hoy rinden fruto. ¡Felicidades a los nuevos profesionales técnicos!',
+				date: 'Noviembre 2026'
+			}
+		];
+
+		/* =========================================================================
+			 3. UTILIDADES (Fallback de imágenes, Toast, Portapapeles, Calendario)
+			 ========================================================================= */
+
+		/**
+		 * Genera una URL de respaldo con placehold.co sin usar base64.
+		 */
+		function getPlaceholderUrl(label, hexBg = '054422', hexText = 'f7e08a') {
+			const safeText = encodeURIComponent(label);
+			return `https://placehold.co/320x320/${hexBg}/${hexText}?text=${safeText}`;
+		}
+
+		/**
+		 * Escapa texto HTML para evitar inyecciones XSS en contenido dinámico.
+		 */
+		function escapeHtml(str) {
+			return String(str)
+				.replace(/&/g, '&amp;')
+				.replace(/</g, '&lt;')
+				.replace(/>/g, '&gt;')
+				.replace(/"/g, '&quot;')
+				.replace(/'/g, '&#039;');
+		}
+
+		/**
+		 * Muestra una notificación elegante en la esquina inferior derecha.
+		 */
+		function showToast(message, type = 'success') {
+			const container = document.getElementById('toastContainer');
+			if (!container) return;
+
+			const toast = document.createElement('div');
+			const icon = type === 'gold' ? 'fa-sparkles text-gold-300' : 'fa-circle-check text-gold-300';
+			toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl bg-emeraldInst-950 text-white border border-gold-400/50 shadow-2xl text-sm font-medium transform transition-all duration-300 translate-y-4 opacity-0';
+			toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+			container.appendChild(toast);
+
+			requestAnimationFrame(() => {
+				toast.classList.remove('translate-y-4', 'opacity-0');
+			});
+
+			setTimeout(() => {
+				toast.classList.add('translate-y-4', 'opacity-0');
+				setTimeout(() => toast.remove(), 320);
+			}, 3200);
+		}
+
+		/**
+		 * Copia texto al portapapeles usando execCommand('copy') para compatibilidad en iFrames.
+		 */
+		function copyTextToClipboard(text, successMsg = 'Copiado al portapapeles') {
+			try {
+				const tempInput = document.createElement('textarea');
+				tempInput.value = text;
+				tempInput.setAttribute('readonly', '');
+				tempInput.style.position = 'fixed';
+				tempInput.style.left = '-9999px';
+				document.body.appendChild(tempInput);
+				tempInput.select();
+				document.execCommand('copy');
+				document.body.removeChild(tempInput);
+				showToast(successMsg);
+			} catch (err) {
+				showToast('No se pudo copiar automáticamente.');
+			}
+		}
+
+		/**
+		 * Copia un texto listo para compartir la invitación por WhatsApp o redes.
+		 */
+		function copyInvitationShare() {
+			const shareText =
+				'🎓✨ INVITACIÓN SOLEMNE - GENERACIÓN BODAS DE ORO (50 AÑOS) ✨🎓\n' +
+				'Instituto Técnico Nacional de Comercio "INCOS Nº3"\n' +
+				'Acto de Graduación y Entrega de Títulos\n' +
+				'📅 Sábado 28 de Noviembre de 2026\n' +
+				'🕒 15:00 hrs\n' +
+				'📍 Salón de Eventos y Convenciones "Casa Grande J&J" (Final Av. J. Rosendi, cerca de la Terminal de Buses de Quillacollo).\n' +
+				'¡Te esperamos para celebrar juntos este gran logro!';
+			copyTextToClipboard(shareText, 'Texto de invitación copiado para compartir');
+		}
+
+		/**
+		 * Genera y descarga un archivo .ics para agregar el acto al calendario del celular/PC.
+		 */
+		function downloadCalendarEvent() {
+			try {
+				const icsContent = [
+					'BEGIN:VCALENDAR',
+					'VERSION:2.0',
+					'PRODID:-//INCOS N3//Graduacion Bodas de Oro 2026//ES',
+					'BEGIN:VEVENT',
+					'DTSTART:20261128T190000Z',
+					'DTEND:20261128T230000Z',
+					'SUMMARY:Acto de Graduación - Generación Bodas de Oro (INCOS Nº3)',
+					'DESCRIPTION:Acto de Graduación y Entrega de Títulos - 50 Años de Historia. Carreras: Contaduría General, Secretariado Ejecutivo y Sistemas Informáticos.',
+					'LOCATION:Salón de Eventos y Convenciones Casa Grande J&J, Final Av. J. Rosendi, Quillacollo',
+					'END:VEVENT',
+					'END:VCALENDAR'
+				].join('\r\n');
+
+				const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+				const url = URL.createObjectURL(blob);
+				const link = document.createElement('a');
+				link.href = url;
+				link.download = 'Acto-Graduacion-Bodas-de-Oro-2026.ics';
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+				URL.revokeObjectURL(url);
+				showToast('Evento descargado para tu calendario (.ics)');
+			} catch (err) {
+				showToast('No se pudo generar el archivo de calendario.');
+			}
+		}
+
+		/* =========================================================================
+			 4. CUENTA REGRESIVA EN VIVO
+			 ========================================================================= */
+		function startCountdown() {
+			const targetTime = new Date(EVENT_DATE_ISO).getTime();
+			const elDays = document.getElementById('cdDays');
+			const elHours = document.getElementById('cdHours');
+			const elMinutes = document.getElementById('cdMinutes');
+			const elSeconds = document.getElementById('cdSeconds');
+			const elLabel = document.getElementById('countdownLabel');
+
+			function update() {
+				const now = Date.now();
+				const diff = targetTime - now;
+
+				if (diff <= 0) {
+					elDays.textContent = '00';
+					elHours.textContent = '00';
+					elMinutes.textContent = '00';
+					elSeconds.textContent = '00';
+					elLabel.textContent = '¡Hoy celebramos el Acto de Graduación Generación Bodas de Oro!';
+					return;
+				}
+
+				const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+				const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+				const minutes = Math.floor((diff / (1000 * 60)) % 60);
+				const seconds = Math.floor((diff / 1000) % 60);
+
+				elDays.textContent = String(days).padStart(2, '0');
+				elHours.textContent = String(hours).padStart(2, '0');
+				elMinutes.textContent = String(minutes).padStart(2, '0');
+				elSeconds.textContent = String(seconds).padStart(2, '0');
+			}
+
+			update();
+			setInterval(update, 1000);
+		}
+
+		/* =========================================================================
+			 5. RENDERIZADO DEL PROGRAMA OFICIAL
+			 ========================================================================= */
+		function renderProgram() {
+			const container = document.getElementById('programTimeline');
+			if (!container) return;
+
+			container.innerHTML = PROGRAM_ITEMS.map((item, idx) => {
+				const isActive = idx === state.activeProgramIndex;
+				return `
+					<div
+						onclick="selectProgramStep(${idx})"
+						class="group cursor-pointer rounded-2xl p-4 sm:p-5 border transition-all duration-300 flex items-start gap-4 ${
+							isActive
+								? 'bg-emeraldInst-800/90 border-gold-300 shadow-gold'
+								: 'bg-white/[0.04] border-white/10 hover:bg-white/[0.08] hover:border-gold-300/40'
+						}"
+					>
+						<!-- Medallón numerado dorado -->
+						<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl shrink-0 flex flex-col items-center justify-center font-serif font-bold transition ${
+							isActive
+								? 'bg-gold-shimmer text-emeraldInst-950 shadow-md'
+								: 'bg-emeraldInst-900 border border-gold-300/40 text-gold-300 group-hover:border-gold-300'
+						}">
+							<span class="text-base sm:text-lg leading-none">${item.num}</span>
+						</div>
+
+						<!-- Contenido del punto del programa -->
+						<div class="flex-1 min-w-0">
+							<div class="flex flex-wrap items-center gap-2 mb-1">
+								<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${
+									isActive ? 'bg-gold-300/20 text-gold-200' : 'bg-white/10 text-emeraldInst-200'
+								}">
+									<i class="fa-solid ${item.icon} text-[10px]"></i>
+									${escapeHtml(item.category)}
+								</span>
+								${isActive ? '<span class="text-[11px] font-semibold text-gold-300"><i class="fa-solid fa-star text-[9px] mr-1"></i>Seleccionado</span>' : ''}
+							</div>
+							<h3 class="text-base sm:text-lg font-bold text-white leading-snug">
+								${escapeHtml(item.title)}
+							</h3>
+							<p class="text-xs sm:text-sm text-emeraldInst-100/75 mt-1 leading-relaxed">
+								${escapeHtml(item.note)}
+							</p>
+						</div>
+					</div>
+				`;
+			}).join('');
+		}
+
+		function selectProgramStep(idx) {
+			state.activeProgramIndex = idx;
+			renderProgram();
+		}
+
+		/* =========================================================================
+			 6. RENDERIZADO DINÁMICO DEL PLANTEL ADMINISTRATIVO Y DOCENTE
+			 ========================================================================= */
+		function renderStaffControls() {
+			const groupContainer = document.getElementById('staffCategoryTabs');
+			const careerContainer = document.getElementById('staffCareerFilters');
+
+			const groups = [
+				{ key: 'Todos', label: 'Todo el Plantel', icon: 'fa-users' },
+				{ key: 'Administrativo', label: 'Autoridades Administrativas', icon: 'fa-building-columns' },
+				{ key: 'Jefatura', label: 'Jefes de Carrera', icon: 'fa-user-tie' },
+				{ key: 'Docente', label: 'Docentes Asesores', icon: 'fa-chalkboard-user' }
+			];
+
+			groupContainer.innerHTML = groups.map((g) => {
+				const active = state.staffGroup === g.key;
+				return `
+					<button
+						type="button"
+						onclick="setStaffGroup('${g.key}')"
+						class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95 ${
+							active
+								? 'bg-emeraldInst-800 text-gold-200 shadow-md border border-gold-400/60'
+								: 'bg-white text-emeraldInst-800 border border-emeraldInst-200 hover:border-emeraldInst-400'
+						}"
+					>
+						<i class="fa-solid ${g.icon}"></i>
+						<span>${g.label}</span>
+					</button>
+				`;
+			}).join('');
+
+			// Sub-filtro por carrera (oculto solo si se elige exclusivamente Administrativo)
+			if (state.staffGroup === 'Administrativo') {
+				careerContainer.innerHTML = '';
+				return;
+			}
+
+			const careers = ['Todas', 'Contaduría General', 'Secretariado Ejecutivo', 'Sistemas Informáticos'];
+			careerContainer.innerHTML = careers.map((c) => {
+				const active = state.staffCareer === c;
+				return `
+					<button
+						type="button"
+						onclick="setStaffCareer('${c}')"
+						class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+							active
+								? 'bg-gold-shimmer text-emeraldInst-950 shadow-sm'
+								: 'bg-white text-slate-600 border border-emeraldInst-200 hover:text-emeraldInst-800'
+						}"
+					>
+						${c === 'Todas' ? 'Todas las carreras' : c}
+					</button>
+				`;
+			}).join('');
+		}
+
+		function renderStaffGrid() {
+			const grid = document.getElementById('staffGrid');
+			if (!grid) return;
+
+			const filtered = STAFF_LIST.filter((person) => {
+				const matchGroup = state.staffGroup === 'Todos' || person.group === state.staffGroup;
+				const matchCareer =
+					state.staffGroup === 'Administrativo' ||
+					state.staffCareer === 'Todas' ||
+					person.career === state.staffCareer;
+				return matchGroup && matchCareer;
+			});
+
+			if (filtered.length === 0) {
+				grid.innerHTML = `
+					<div class="col-span-full text-center py-10 rounded-2xl bg-white border border-emeraldInst-200">
+						<p class="text-slate-500 text-sm">No se encontraron registros para este filtro.</p>
+					</div>
+				`;
+				return;
+			}
+
+			grid.innerHTML = filtered.map((person) => {
+				const isAuthority = person.group === 'Administrativo' || person.group === 'Jefatura';
+				const badgeStyle = isAuthority
+					? 'bg-gold-100 text-gold-800 border-gold-300'
+					: 'bg-emeraldInst-100 text-emeraldInst-800 border-emeraldInst-200';
+				const bgHex = isAuthority ? '033018' : '08592d';
+				const initials = person.group === 'Administrativo' ? 'AUT' : person.group === 'Jefatura' ? 'JEF' : 'DOC';
+				const fallbackUrl = getPlaceholderUrl(initials, bgHex, 'f7e08a');
+
+				return `
+					<article class="rounded-3xl bg-white border ${isAuthority ? 'border-gold-300/80' : 'border-emeraldInst-200/80'} p-5 shadow-sm hover:shadow-emeraldSoft hover:-translate-y-1 transition duration-300 flex flex-col items-center text-center">
+						<div class="relative mb-4">
+							<div class="w-20 h-20 rounded-full p-1 ${isAuthority ? 'bg-gold-shimmer' : 'bg-emeraldInst-600'} shadow-md">
+								<img
+									src="${person.photo}"
+									alt="${escapeHtml(person.role)}"
+									class="w-full h-full rounded-full object-cover bg-emeraldInst-900"
+									onerror="this.onerror=null; this.src='${fallbackUrl}';"
+								/>
+							</div>
+							<span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white border border-gold-300 flex items-center justify-center text-xs ${isAuthority ? 'text-gold-600' : 'text-emeraldInst-700'} shadow-sm">
+								<i class="fa-solid ${isAuthority ? 'fa-award' : 'fa-chalkboard-user'}"></i>
+							</span>
+						</div>
+
+						<span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider border mb-2 ${badgeStyle}">
+							${escapeHtml(person.group)}
+						</span>
+
+						<h3 class="font-serif text-lg font-bold text-emeraldInst-950 leading-snug">
+							${escapeHtml(person.name)}
+						</h3>
+
+						<p class="text-xs sm:text-sm font-medium text-emeraldInst-700 mt-1 mb-3">
+							${escapeHtml(person.role)}
+						</p>
+
+						<div class="mt-auto pt-3 w-full border-t border-emeraldInst-100 flex items-center justify-between text-[11px] text-slate-500">
+							<span class="truncate"><i class="fa-solid fa-graduation-cap text-gold-500 mr-1"></i>${escapeHtml(person.career)}</span>
+							<span class="font-bold text-emeraldInst-800 shrink-0 ml-2">${escapeHtml(person.course)}</span>
+						</div>
+					</article>
+				`;
+			}).join('');
+		}
+
+		function setStaffGroup(group) {
+			state.staffGroup = group;
+			if (group === 'Administrativo') {
+				state.staffCareer = 'Todas';
+			}
+			renderStaffControls();
+			renderStaffGrid();
+		}
+
+		function setStaffCareer(career) {
+			state.staffCareer = career;
+			renderStaffControls();
+			renderStaffGrid();
+		}
+
+		/* =========================================================================
+			 7. GALERÍA DINÁMICA DE ESTUDIANTES (POR CARRERA, CURSO Y BÚSQUEDA)
+			 ========================================================================= */
+		function renderStudentStats() {
+			const container = document.getElementById('studentStatsBar');
+			if (!container) return;
+
+			const countTotal = STUDENTS.length;
+			const countCO = STUDENTS.filter((s) => s.career === 'Contaduría General').length;
+			const countSE = STUDENTS.filter((s) => s.career === 'Secretariado Ejecutivo').length;
+			const countSI = STUDENTS.filter((s) => s.career === 'Sistemas Informáticos').length;
+
+			const stats = [
+				{ label: 'Total Titulados', count: countTotal, icon: 'fa-graduation-cap', career: 'Todas', accent: 'from-emeraldInst-800 to-emeraldInst-950 text-gold-200' },
+				{ label: 'Contaduría General', count: countCO, icon: 'fa-calculator', career: 'Contaduría General', accent: 'from-emeraldInst-600 to-emeraldInst-800 text-white' },
+				{ label: 'Secretariado Ejecutivo', count: countSE, icon: 'fa-briefcase', career: 'Secretariado Ejecutivo', accent: 'from-gold-500 to-gold-700 text-white' },
+				{ label: 'Sistemas Informáticos', count: countSI, icon: 'fa-laptop-code', career: 'Sistemas Informáticos', accent: 'from-ceremonyBlue-600 to-ceremonyBlue-700 text-white' }
+			];
+
+			container.innerHTML = stats.map((st) => `
+				<button
+					type="button"
+					onclick="setStudentCareer('${st.career}')"
+					class="text-left rounded-2xl bg-gradient-to-br ${st.accent} p-4 sm:p-5 shadow-md hover:scale-[1.02] active:scale-[0.98] transition flex items-center justify-between gap-3"
+				>
+					<div>
+						<span class="block text-2xl sm:text-3xl font-serif font-extrabold leading-none">${st.count}</span>
+						<span class="block text-[11px] sm:text-xs font-semibold uppercase tracking-wider opacity-90 mt-1.5">${st.label}</span>
+					</div>
+					<div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+						<i class="fa-solid ${st.icon} text-lg sm:text-xl"></i>
+					</div>
+				</button>
+			`).join('');
+		}
+
+		function renderStudentFilters() {
+			const careerTabs = document.getElementById('careerTabs');
+			const coursePills = document.getElementById('coursePills');
+
+			const careers = ['Todas', 'Contaduría General', 'Secretariado Ejecutivo', 'Sistemas Informáticos'];
+
+			careerTabs.innerHTML = careers.map((career) => {
+				const active = state.studentCareer === career;
+				const count = career === 'Todas'
+					? STUDENTS.length
+					: STUDENTS.filter((s) => s.career === career).length;
+				const icon = career === 'Todas' ? 'fa-border-all' : CAREER_META[career].icon;
+
+				return `
+					<button
+						type="button"
+						onclick="setStudentCareer('${career}')"
+						class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition active:scale-95 ${
+							active
+								? 'bg-emeraldInst-800 text-gold-200 shadow-md border border-gold-400/50'
+								: 'bg-white text-emeraldInst-900 border border-emeraldInst-200 hover:border-emeraldInst-400'
+						}"
+					>
+						<i class="fa-solid ${icon} text-xs"></i>
+						<span>${career === 'Todas' ? 'Todas' : career}</span>
+						<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${active ? 'bg-gold-400/20 text-gold-200' : 'bg-emeraldInst-100 text-emeraldInst-800'}">${count}</span>
+					</button>
+				`;
+			}).join('');
+
+			// Obtener los paralelos disponibles dinámicamente para la carrera seleccionada
+			const relevantStudents = state.studentCareer === 'Todas'
+				? STUDENTS
+				: STUDENTS.filter((s) => s.career === state.studentCareer);
+
+			const availableCourses = ['Todos', ...new Set(relevantStudents.map((s) => s.course))];
+
+			// Si el curso actual no existe en la carrera elegida, volver a 'Todos'
+			if (!availableCourses.includes(state.studentCourse)) {
+				state.studentCourse = 'Todos';
+			}
+
+			coursePills.innerHTML = availableCourses.map((course) => {
+				const active = state.studentCourse === course;
+				const count = course === 'Todos'
+					? relevantStudents.length
+					: relevantStudents.filter((s) => s.course === course).length;
+
+				return `
+					<button
+						type="button"
+						onclick="setStudentCourse('${course}')"
+						class="px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 ${
+							active
+								? 'bg-gold-shimmer text-emeraldInst-950 shadow-sm'
+								: 'bg-white text-emeraldInst-800 border border-emeraldInst-200 hover:bg-emeraldInst-100'
+						}"
+					>
+						${course === 'Todos' ? 'Todos los paralelos' : course} (${count})
+					</button>
+				`;
+			}).join('');
+		}
+
+		function getFilteredStudents() {
+			const q = state.studentSearch.trim().toLowerCase();
+			return STUDENTS.filter((st) => {
+				const matchCareer = state.studentCareer === 'Todas' || st.career === state.studentCareer;
+				const matchCourse = state.studentCourse === 'Todos' || st.course === state.studentCourse;
+				if (!matchCareer || !matchCourse) return false;
+				if (!q) return true;
+				const haystack = `${st.firstName} ${st.lastName} ${st.career} ${st.course} ${st.code}`.toLowerCase();
+				return haystack.includes(q);
+			});
+		}
+
+		function renderStudents() {
+			const container = document.getElementById('studentsContainer');
+			const countEl = document.getElementById('studentsResultCount');
+			if (!container) return;
+
+			const list = getFilteredStudents();
+			countEl.textContent = `Mostrando ${list.length} ${list.length === 1 ? 'titulado' : 'titulados'}`;
+
+			if (list.length === 0) {
+				container.innerHTML = `
+					<div class="rounded-3xl bg-emeraldInst-50/70 border border-dashed border-emeraldInst-300 py-14 px-6 text-center">
+						<i class="fa-solid fa-user-graduate text-4xl text-emeraldInst-400 mb-3"></i>
+						<h3 class="font-serif text-xl font-bold text-emeraldInst-900">No se encontraron coincidencias</h3>
+						<p class="text-sm text-slate-500 mt-1 mb-4">Intenta cambiar el término de búsqueda o seleccionar otra carrera/paralelo.</p>
+						<button type="button" onclick="resetStudentFilters()" class="px-5 py-2.5 rounded-xl bg-emeraldInst-700 text-white text-xs font-bold uppercase tracking-wider hover:bg-emeraldInst-800 transition">
+							Mostrar todos los titulados
+						</button>
+					</div>
+				`;
+				return;
+			}
+
+			if (state.studentView === 'grid') {
+				container.innerHTML = `
+					<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+						${list.map((st) => {
+							const meta = CAREER_META[st.career];
+							const fallbackUrl = getPlaceholderUrl(st.code, meta.placeholderBg, 'f7e08a');
+							const claps = state.applauseMap[st.code] || 0;
+
+							return `
+								<article
+									onclick="openStudentModal('${st.code}')"
+									class="group cursor-pointer rounded-3xl bg-white border border-emeraldInst-200/80 hover:border-gold-400 shadow-sm hover:shadow-emeraldSoft hover:-translate-y-1 transition duration-300 overflow-hidden flex flex-col"
+								>
+									<!-- Franja superior dorada/esmeralda -->
+									<div class="h-14 bg-gradient-to-r from-emeraldInst-900 via-emeraldInst-700 to-emeraldInst-900 relative px-4 flex items-center justify-between">
+										<span class="text-[10px] font-bold tracking-widest uppercase text-gold-200">${escapeHtml(st.code)}</span>
+										<span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300/40 text-gold-200 text-[11px] font-bold">
+											${escapeHtml(st.course)}
+										</span>
+									</div>
+
+									<!-- Foto y datos -->
+									<div class="px-5 pb-5 -mt-8 flex-1 flex flex-col items-center text-center">
+										<div class="w-24 h-24 rounded-full p-1 bg-gradient-to-tr from-gold-500 via-gold-200 to-gold-500 shadow-md mb-3 group-hover:scale-105 transition">
+											<img
+												src="${st.img}"
+												alt="${escapeHtml(st.firstName + ' ' + st.lastName)}"
+												loading="lazy"
+												class="w-full h-full rounded-full object-cover bg-emeraldInst-950"
+												onerror="this.onerror=null; this.src='${fallbackUrl}';"
+											/>
+										</div>
+
+										<h3 class="font-serif text-base sm:text-lg font-bold text-emeraldInst-950 leading-snug">
+											${escapeHtml(st.firstName)} ${escapeHtml(st.lastName)}
+										</h3>
+
+										<span class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold border ${meta.badgeClass}">
+											<i class="fa-solid ${meta.icon} text-[10px]"></i>
+											${escapeHtml(st.career)}
+										</span>
+
+										<div class="mt-auto pt-4 w-full flex items-center justify-between text-xs text-slate-500">
+											<span class="inline-flex items-center gap-1 font-medium text-gold-700">
+												<i class="fa-solid fa-hands-clapping"></i> ${claps}
+											</span>
+											<span class="font-semibold text-emeraldInst-700 group-hover:text-gold-600 transition">
+												Ver tarjeta <i class="fa-solid fa-arrow-right ml-0.5 text-[10px]"></i>
+											</span>
+										</div>
+									</div>
+								</article>
+							`;
+						}).join('')}
+					</div>
+				`;
+			} else {
+				// Vista en Lista Compacta (Ideal para consulta rápida en celular)
+				container.innerHTML = `
+					<div class="rounded-3xl border border-emeraldInst-200 overflow-hidden bg-white shadow-sm divide-y divide-emeraldInst-100">
+						${list.map((st, idx) => {
+							const meta = CAREER_META[st.career];
+							const fallbackUrl = getPlaceholderUrl(st.code, meta.placeholderBg, 'f7e08a');
+							const claps = state.applauseMap[st.code] || 0;
+
+							return `
+								<div
+									onclick="openStudentModal('${st.code}')"
+									class="cursor-pointer p-3.5 sm:p-4 hover:bg-emeraldInst-50/70 transition flex items-center justify-between gap-3"
+								>
+									<div class="flex items-center gap-3.5 min-w-0">
+										<span class="hidden sm:inline-block w-7 text-xs font-bold text-slate-400 text-right">${String(idx + 1).padStart(2, '0')}</span>
+										<img
+											src="${st.img}"
+											alt="${escapeHtml(st.firstName)}"
+											loading="lazy"
+											class="w-12 h-12 rounded-full object-cover border-2 border-gold-300 shrink-0 bg-emeraldInst-900"
+											onerror="this.onerror=null; this.src='${fallbackUrl}';"
+										/>
+										<div class="min-w-0">
+											<h3 class="font-bold text-sm sm:text-base text-emeraldInst-950 truncate">
+												${escapeHtml(st.lastName)}, ${escapeHtml(st.firstName)}
+											</h3>
+											<div class="flex flex-wrap items-center gap-2 mt-0.5">
+												<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${meta.badgeClass}">
+													${escapeHtml(st.career)}
+												</span>
+												<span class="text-xs font-bold text-emeraldInst-800">${escapeHtml(st.course)}</span>
+												<span class="text-[11px] text-slate-400 font-mono">${escapeHtml(st.code)}</span>
+											</div>
+										</div>
+									</div>
+
+									<div class="flex items-center gap-2 shrink-0">
+										<span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-gold-50 text-gold-700 text-xs font-semibold border border-gold-200">
+											<i class="fa-solid fa-hands-clapping"></i> ${claps}
+										</span>
+										<span class="w-9 h-9 rounded-xl bg-emeraldInst-100 text-emeraldInst-800 flex items-center justify-center">
+											<i class="fa-solid fa-chevron-right text-xs"></i>
+										</span>
+									</div>
+								</div>
+							`;
+						}).join('')}
+					</div>
+				`;
+			}
+		}
+
+		function setStudentCareer(career) {
+			state.studentCareer = career;
+			state.studentCourse = 'Todos';
+			renderStudentFilters();
+			renderStudents();
+		}
+
+		function setStudentCourse(course) {
+			state.studentCourse = course;
+			renderStudentFilters();
+			renderStudents();
+		}
+
+		function resetStudentFilters() {
+			state.studentCareer = 'Todas';
+			state.studentCourse = 'Todos';
+			state.studentSearch = '';
+			const searchInput = document.getElementById('studentSearchInput');
+			if (searchInput) searchInput.value = '';
+			document.getElementById('clearSearchBtn')?.classList.add('hidden');
+			renderStudentFilters();
+			renderStudents();
+		}
+
+		function setStudentView(mode) {
+			state.studentView = mode;
+			const gridBtn = document.getElementById('viewGridBtn');
+			const listBtn = document.getElementById('viewListBtn');
+			if (mode === 'grid') {
+				gridBtn.className = 'p-2 rounded-lg text-sm transition bg-emeraldInst-700 text-white';
+				listBtn.className = 'p-2 rounded-lg text-sm transition text-emeraldInst-700 hover:bg-emeraldInst-50';
+			} else {
+				listBtn.className = 'p-2 rounded-lg text-sm transition bg-emeraldInst-700 text-white';
+				gridBtn.className = 'p-2 rounded-lg text-sm transition text-emeraldInst-700 hover:bg-emeraldInst-50';
+			}
+			renderStudents();
+		}
+
+		/* =========================================================================
+			 8. MODAL DEL TITULADO Y APLAUSOS
+			 ========================================================================= */
+		function openStudentModal(code) {
+			const student = STUDENTS.find((s) => s.code === code);
+			if (!student) return;
+			state.selectedStudent = student;
+
+			const modal = document.getElementById('studentModal');
+			const meta = CAREER_META[student.career];
+			const fallbackUrl = getPlaceholderUrl(student.code, meta.placeholderBg, 'f7e08a');
+
+			const imgEl = document.getElementById('modalStudentImg');
+			imgEl.onerror = function () {
+				this.onerror = null;
+				this.src = fallbackUrl;
+			};
+			imgEl.src = student.img;
+
+			document.getElementById('modalStudentCode').textContent = student.code;
+			document.getElementById('modalStudentName').textContent = `${student.firstName} ${student.lastName}`;
+			document.getElementById('modalStudentCareer').textContent = student.career;
+			document.getElementById('modalStudentCourse').textContent = `Paralelo ${student.course}`;
+			document.getElementById('modalApplauseCount').textContent = state.applauseMap[student.code] || 0;
+
+			modal.classList.remove('hidden');
+			modal.classList.add('flex');
+			document.body.style.overflow = 'hidden';
+		}
+
+		function closeStudentModal() {
+			const modal = document.getElementById('studentModal');
+			modal.classList.add('hidden');
+			modal.classList.remove('flex');
+			document.body.style.overflow = '';
+		}
+
+		function applaudSelectedStudent() {
+			if (!state.selectedStudent) return;
+			const code = state.selectedStudent.code;
+			state.applauseMap[code] = (state.applauseMap[code] || 0) + 1;
+			saveLocalData();
+			document.getElementById('modalApplauseCount').textContent = state.applauseMap[code];
+			renderStudents();
+			triggerCelebration(35);
+			showToast(`¡Aplauso enviado a ${state.selectedStudent.firstName} ${state.selectedStudent.lastName}!`, 'gold');
+		}
+
+		/* =========================================================================
+			 9. MURO DE FELICITACIONES (PERSISTENCIA EN LOCALSTORAGE)
+			 ========================================================================= */
+		function loadLocalData() {
+			try {
+				const savedApplause = localStorage.getItem(STORAGE_KEYS.applause);
+				if (savedApplause) state.applauseMap = JSON.parse(savedApplause);
+
+				const savedWishes = localStorage.getItem(STORAGE_KEYS.wishes);
+				if (savedWishes) {
+					state.wishes = JSON.parse(savedWishes);
+				} else {
+					state.wishes = [...DEFAULT_WISHES];
+				}
+			} catch (err) {
+				state.wishes = [...DEFAULT_WISHES];
+			}
+		}
+
+		function saveLocalData() {
+			try {
+				localStorage.setItem(STORAGE_KEYS.applause, JSON.stringify(state.applauseMap));
+				localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(state.wishes));
+			} catch (err) {
+				// Ignorar errores de cuota o modo privado
+			}
+		}
+
+		function renderWishes() {
+			const listEl = document.getElementById('wishesList');
+			if (!listEl) return;
+
+			listEl.innerHTML = state.wishes.map((w) => `
+				<article class="rounded-2xl bg-emeraldInst-50/60 border border-emeraldInst-200/80 p-4 sm:p-5">
+					<div class="flex items-start justify-between gap-2 mb-2">
+						<div>
+							<h4 class="font-bold text-sm text-emeraldInst-950">${escapeHtml(w.author)}</h4>
+							<p class="text-xs font-semibold text-gold-700">
+								<i class="fa-solid fa-ribbon mr-1"></i>Para: ${escapeHtml(w.target || 'Generación Bodas de Oro')}
+							</p>
+						</div>
+						<span class="text-[11px] text-slate-400 shrink-0">${escapeHtml(w.date)}</span>
+					</div>
+					<p class="text-sm text-slate-700 leading-relaxed">“${escapeHtml(w.message)}”</p>
+				</article>
+			`).join('');
+		}
+
+		/* =========================================================================
+			 10. SISTEMA DE CONFETI DORADO EN CANVAS RESPONSIVO
+			 ========================================================================= */
+		const confettiParticles = [];
+		let confettiAnimating = false;
+
+		function resizeConfettiCanvas() {
+			const canvas = document.getElementById('confettiCanvas');
+			if (!canvas) return;
+			canvas.width = window.innerWidth;
+			canvas.height = window.innerHeight;
+		}
+
+		function triggerCelebration(amount = 85) {
+			try {
+				const canvas = document.getElementById('confettiCanvas');
+				if (!canvas) return;
+				resizeConfettiCanvas();
+
+				const colors = ['#d4af37', '#f7e08a', '#fff3b8', '#1f8f4e', '#0d7039', '#ffffff'];
+				for (let i = 0; i < amount; i++) {
+					confettiParticles.push({
+						x: Math.random() * canvas.width,
+						y: -20 - Math.random() * 140,
+						w: 6 + Math.random() * 7,
+						h: 4 + Math.random() * 5,
+						vx: (Math.random() - 0.5) * 4,
+						vy: 2.5 + Math.random() * 4.5,
+						rot: Math.random() * Math.PI * 2,
+						vRot: (Math.random() - 0.5) * 0.2,
+						color: colors[Math.floor(Math.random() * colors.length)],
+						alpha: 1
+					});
+				}
+
+				if (!confettiAnimating) {
+					confettiAnimating = true;
+					animateConfetti();
+				}
+			} catch (err) {
+				// Silencioso en caso de entornos sin soporte canvas
+			}
+		}
+
+		function animateConfetti() {
+			const canvas = document.getElementById('confettiCanvas');
+			if (!canvas) return;
+			const ctx = canvas.getContext('2d');
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+			for (let i = confettiParticles.length - 1; i >= 0; i--) {
+				const p = confettiParticles[i];
+				p.x += p.vx;
+				p.y += p.vy;
+				p.rot += p.vRot;
+				p.vy += 0.04;
+
+				if (p.y > canvas.height * 0.8) {
+					p.alpha -= 0.025;
+				}
+
+				if (p.alpha <= 0 || p.y > canvas.height + 30) {
+					confettiParticles.splice(i, 1);
+					continue;
+				}
+
+				ctx.save();
+				ctx.globalAlpha = Math.max(0, p.alpha);
+				ctx.translate(p.x, p.y);
+				ctx.rotate(p.rot);
+				ctx.fillStyle = p.color;
+				ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+				ctx.restore();
+			}
+
+			if (confettiParticles.length > 0) {
+				requestAnimationFrame(animateConfetti);
+			} else {
+				confettiAnimating = false;
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
+			}
+		}
+
+		/* =========================================================================
+			 11. INICIALIZACIÓN Y EVENTOS
+			 ========================================================================= */
+		window.addEventListener('DOMContentLoaded', () => {
+			try {
+				loadLocalData();
+				resizeConfettiCanvas();
+				startCountdown();
+				renderProgram();
+				renderStaffControls();
+				renderStaffGrid();
+				renderStudentStats();
+				renderStudentFilters();
+				renderStudents();
+				renderWishes();
+
+				// Redimensionar lienzo de confeti al cambiar tamaño de pantalla
+				window.addEventListener('resize', resizeConfettiCanvas);
+
+				// Menú móvil
+				const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+				const mobileMenu = document.getElementById('mobileMenu');
+				mobileMenuBtn?.addEventListener('click', () => {
+					mobileMenu.classList.toggle('hidden');
+				});
+				document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+					link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+				});
+
+				// Botón celebrar en barra superior
+				document.getElementById('btnCelebrateNav')?.addEventListener('click', () => {
+					triggerCelebration(90);
+					showToast('¡Felicidades Generación Bodas de Oro!', 'gold');
+				});
+
+				// Buscador de estudiantes en tiempo real
+				const searchInput = document.getElementById('studentSearchInput');
+				const clearBtn = document.getElementById('clearSearchBtn');
+				searchInput?.addEventListener('input', (e) => {
+					state.studentSearch = e.target.value;
+					if (state.studentSearch.length > 0) {
+						clearBtn.classList.remove('hidden');
+					} else {
+						clearBtn.classList.add('hidden');
+					}
+					renderStudents();
+				});
+
+				clearBtn?.addEventListener('click', () => {
+					searchInput.value = '';
+					state.studentSearch = '';
+					clearBtn.classList.add('hidden');
+					renderStudents();
+					searchInput.focus();
+				});
+
+				// Cambio de vista Tarjetas / Lista
+				document.getElementById('viewGridBtn')?.addEventListener('click', () => setStudentView('grid'));
+				document.getElementById('viewListBtn')?.addEventListener('click', () => setStudentView('list'));
+
+				// Modal de estudiante
+				document.getElementById('closeStudentModal')?.addEventListener('click', closeStudentModal);
+				document.getElementById('studentModal')?.addEventListener('click', (e) => {
+					if (e.target.id === 'studentModal') closeStudentModal();
+				});
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape') closeStudentModal();
+				});
+
+				document.getElementById('modalApplaudBtn')?.addEventListener('click', applaudSelectedStudent);
+
+				document.getElementById('modalWriteWishBtn')?.addEventListener('click', () => {
+					if (state.selectedStudent) {
+						const targetInput = document.getElementById('wishTarget');
+						targetInput.value = `${state.selectedStudent.firstName} ${state.selectedStudent.lastName} (${state.selectedStudent.career})`;
+					}
+					closeStudentModal();
+					document.getElementById('muro')?.scrollIntoView({ behavior: 'smooth' });
+					document.getElementById('wishAuthor')?.focus();
+				});
+
+				// Envío de nueva felicitación
+				document.getElementById('wishForm')?.addEventListener('submit', (e) => {
+					e.preventDefault();
+					const author = document.getElementById('wishAuthor').value.trim();
+					const target = document.getElementById('wishTarget').value.trim() || 'Generación Bodas de Oro';
+					const message = document.getElementById('wishMessage').value.trim();
+
+					if (!author || !message) return;
+
+					state.wishes.unshift({
+						id: 'w_' + Date.now(),
+						author,
+						target,
+						message,
+						date: 'Ahora'
+					});
+					saveLocalData();
+					renderWishes();
+					e.target.reset();
+					triggerCelebration(60);
+					showToast('¡Tu felicitación ha sido publicada en el muro!', 'gold');
+				});
+			} catch (err) {
+				console.error('Error al inicializar la página:', err);
+			}
+		});
+	</script>
+</body>
+</html>
